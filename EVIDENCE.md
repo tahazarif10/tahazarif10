@@ -146,30 +146,6 @@ Evidence:
 
 These are deterministic software/system-integration results, not physical safety certification or real-robot performance claims.
 
-## Game & Simulation — WorldForge Sim — Godot 4 / C# / .NET
-
-Repository: [worldforge-sim](https://github.com/tahazarif10/worldforge-sim)
-
-The repository is an original stylized 3D living-world sandbox prototype. Its project configuration identifies Godot 4.7 with C# support; the game logic is organized in a .NET/C# project.
-
-Implemented project areas documented in the repository:
-
-- editable island terrain and sculpting tools, with an orthographic/isometric camera
-- living-world simulation with citizens, needs, resource gathering, and village construction
-- resource inventories, work routines, and persistent world state
-- save/continue and recovery behavior designed around verified world files and bounded metadata
-- staged terrain/rendering work, viewport residency, mesh-worker experiments, and performance/acceptance tooling
-- focused smoke/regression projects for terrain, rendering, camera, gameplay, villages, and viewport behavior
-
-Evidence:
-
-- [project README](https://github.com/tahazarif10/worldforge-sim/blob/main/README.md)
-- [Godot project configuration](https://github.com/tahazarif10/worldforge-sim/blob/main/project.godot)
-- [factual project state](https://github.com/tahazarif10/worldforge-sim/blob/main/docs/PROJECT_STATE.md)
-- [release and visual acceptance checklist](https://github.com/tahazarif10/worldforge-sim/blob/main/docs/ACCEPTANCE_CHECKLIST.md)
-
-Evidence boundary: the approved playable baseline is the V2.9+ 3D VisualLab. Later rendering/worker paths remain opt-in; full Windows visual and performance acceptance is pending. Hosted tests and source-level checks are not presented as proof of physical GPU performance or release readiness.
-
 ## Embedded RTOS Sensor Hub — C / Zephyr
 
 Repository: [embedded-rtos-sensor-hub](https://github.com/tahazarif10/embedded-rtos-sensor-hub)
