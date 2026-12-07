@@ -1,76 +1,85 @@
 <p align="center">
-  <img src="./banner.png" alt="Taha Zarif — Real-Time Robotics, Embedded Systems, and Industrial AI" width="100%">
+  <img src="./banner.png" alt="Taha Zarif — Game and Simulation Engineering, Robotics and Embedded Software" width="100%">
 </p>
 
-# Hi, I'm Taha.
+# Taha Zarif
 
-I'm a high-school student building software for the hardware/software boundary: **real-time robotics, embedded systems, industrial automation, and applied AI**.
+**Software Developer | Game & Simulation Systems · C# / C++ · Robotics & Embedded**
 
-The work I care about most starts after a demo appears to work: timing, failure modes, edge cases, reproducible tests, bounded resources, safety behavior, and understanding why a system breaks when software meets hardware.
+I'm a student software developer and open-source contributor focused on **game and simulation engineering**, with parallel work in robotics and embedded systems.
 
-My current theme is simple:
+I build software that remains predictable beyond the happy path: consistent world state, bounded resource use, safe failure handling, regression tests, and measurable runtime behavior.
 
-> **Reliable intelligent systems for robots and industrial machines.**
+## Engineering focus
 
-## Current focus
+- **Game & simulation:** Godot 4, C#, .NET; editable terrain, world simulation, agent routines, persistence and recovery, rendering and performance experiments.
+- **Robotics & control:** C++20, ROS 2, Nav2, A* planning, PID, pure pursuit, kinematics, odometry, lifecycle integration.
+- **Embedded & RTOS:** C, Zephyr RTOS, bounded queues, synchronization, supervision, fault injection, and recovery.
+- **Applied AI:** Python, OpenCV, PyTorch, RAG, structured outputs, citation validation, and reproducible retrieval evaluation.
 
-- **Embedded & RTOS:** Zephyr RTOS, Bluetooth host behavior, bounded queues, concurrency, supervision, and fault recovery.
-- **Robotics & control:** C/C++, ROS 2, Nav2, planning, odometry, lifecycle behavior, diagnostics, and fail-safe motion.
-- **Industrial automation:** PLCs, Modbus TCP, servo motion, homing, interlocks, alarms, and real machine debugging.
-- **Applied AI:** computer vision and grounded LLM/RAG systems with explicit evidence boundaries and reproducible evaluation.
+## Featured projects
 
-## Evidence-first engineering
+### [WorldForge Sim](https://github.com/tahazarif10/worldforge-sim)
+**Godot 4 · C# · 3D simulation**
 
-I try to keep public claims proportional to what the code, tests, CI, and upstream reviews actually prove.
-
-- **12 merged upstream pull requests** across **7 external repositories**.
-- Contributions include **Zephyr RTOS**, **Apache NuttX**, **Robotics Toolbox for Python**, **Motrix**, and other real projects.
-- Project claims are backed by verification notes, CI runs, regression tests, and scoped performance boundaries.
-
-Full claim-level record: **[Engineering Evidence](./EVIDENCE.md)**.
-
-## Selected upstream contributions
-
-- [Zephyr RTOS #119955](https://github.com/zephyrproject-rtos/zephyr/pull/119955) — reject invalid Bluetooth identities during local OOB lookup.
-- [Zephyr RTOS #118971](https://github.com/zephyrproject-rtos/zephyr/pull/118971) — add public Bluetooth identity-management API coverage through the real host path.
-- [Robotics Toolbox for Python #667](https://github.com/petercorke/robotics-toolbox-python/pull/667) — fix numerical IK convergence ordering before singular solver updates.
-- [Apache NuttX #20147](https://github.com/apache/nuttx/pull/20147) — document Python linting/formatting contributor workflow.
-- [Motrix #2138](https://github.com/agalwood/Motrix/pull/2138) — restore macOS Menu Bar Only behavior after the main window is dismissed.
-
-## Projects I want people to judge me by
-
-### [Embedded RTOS Sensor Hub](https://github.com/tahazarif10/embedded-rtos-sensor-hub)
-A Zephyr-based sensor hub focused on static resources, bounded message queues, supervision, deterministic fault injection, and Twister tests.
+An original living-world sandbox prototype with editable island terrain, citizen routines, resource gathering, village construction, world persistence, and rendering experiments. The approved playable baseline is V2.9+ VisualLab; newer rendering/worker paths remain opt-in and Windows acceptance is still in progress.
 
 ### [Robotics Control Core](https://github.com/tahazarif10/robotics-control-core)
-A C++20 differential-drive planning/control library with A*, obstacle inflation, PID, pure pursuit, kinematics, odometry, deterministic benchmarks, sanitizers, and CI.
+**C++20 · CMake · Robotics**
+
+A middleware-independent differential-drive library with occupancy-grid A*, collision-aware path shaping, PID, pure pursuit, kinematics, and SE(2) odometry. Verified with multi-compiler CI, sanitizers, and CodeQL.
+
+### [Embedded RTOS Sensor Hub](https://github.com/tahazarif10/embedded-rtos-sensor-hub)
+**C · Zephyr RTOS**
+
+A bounded sensor pipeline with static threads, message queues, heartbeat supervision, bus-fault injection, sequence/timestamp checks, and 12/12 hosted Twister tests.
 
 ### [ROS 2 Autonomous Mobile Robot](https://github.com/tahazarif10/ros2-autonomous-mobile-robot)
-A ROS 2 / Nav2 stack focused on lifecycle behavior, TF/QoS contracts, replayable tests, diagnostics, stale-input handling, and fail-closed behavior.
+**C++ · ROS 2 Jazzy · Nav2**
 
-### [Industrial Vision Inspector](https://github.com/tahazarif10/industrial-vision-inspector)
-An OpenCV/PyTorch defect-classification pipeline with deterministic data preparation, training/inference CLI, calibration-aware evaluation, and scoped model claims.
-
-### [Grounded LLM Platform](https://github.com/tahazarif10/grounded-llm-platform)
-A small RAG platform built around explicit retrieval, provenance, structured outputs, citation validation, abstention, and measurable retrieval evaluation.
+A robotics integration stack with lifecycle-aware control, explicit TF/QoS contracts, deterministic rosbag2 replay, diagnostics, and fail-closed stop behavior.
 
 ### [Local AI Desktop Copilot](https://github.com/tahazarif10/local-ai-desktop-copilot)
-A privacy-first Windows systems foundation with bounded sensing, capability-gated UI Automation, orchestration limits, and provider-isolation recovery evidence.
+**C# · .NET · Windows**
 
-## How I like to work
+A privacy-first systems foundation with bounded sensing, capability-gated UI Automation, stale-result rejection, and measured provider-isolation recovery.
 
-I prefer small, explainable changes over clever ones. I reproduce a problem before fixing it, add regression tests where practical, and keep demo claims separate from verified behavior.
+### Applied AI projects
 
-A bug caused by a timing assumption, encoder edge, servo parameter, protocol detail, or stale state is usually more interesting to me than a polished UI with no hard engineering underneath.
+- [Grounded LLM Platform](https://github.com/tahazarif10/grounded-llm-platform) — provenance-aware RAG, strict structured outputs, citation validation, abstention, and retrieval evaluation.
+- [Industrial Vision Inspector](https://github.com/tahazarif10/industrial-vision-inspector) — OpenCV/PyTorch defect-classification pipeline with reproducible data preparation and calibration-aware evaluation.
 
-## Tools I use
+## Open-source engineering
 
-**C · C++20 · Python · C#/.NET · Zephyr RTOS · ROS 2 · Nav2 · OpenCV · PyTorch · FastAPI · Docker · CMake · GitHub Actions · PLC / Modbus / Servo Automation**
+**20 merged upstream pull requests across 10 external repositories** (verified 2026-12-06).
+
+Selected work:
+
+- [Zephyr #127359](https://github.com/zephyrproject-rtos/zephyr/pull/127359) — reject overflowing CoAP option extensions instead of allowing integer wraparound.
+- [Zephyr #119955](https://github.com/zephyrproject-rtos/zephyr/pull/119955) — reject invalid Bluetooth identity handles during local OOB lookup.
+- [Rux #221](https://github.com/rux-lang/Rux/pull/221) — preserve runtime division-by-zero traps during LIR constant propagation.
+- [Solidcraft #4972](https://github.com/tangency-labs/solidcraft/pull/4972) — bound MCP stdio request-line handling to prevent unbounded buffering.
+- [Robotics Toolbox #667](https://github.com/petercorke/robotics-toolbox-python/pull/667) — correct numerical IK convergence ordering and add regression coverage.
+- [Motrix #2138](https://github.com/agalwood/Motrix/pull/2138) — restore the macOS Menu Bar Only Dock-state invariant.
+
+The full contribution list, provenance, test status, and limitations are documented in [Engineering Evidence](./EVIDENCE.md).
+
+## Engineering practice
+
+I prefer to reproduce a failure, isolate its cause, make a focused change, and add a regression test. I distinguish hosted simulation from physical-hardware validation and measured results from assumptions.
+
+I also have hands-on experience with **industrial automation**: Delta AS PLCs, Modbus TCP, servo positioning, homing, interlocks, and CNC machine-control workflows.
+
+**Open to collaborating with software and game-development teams, and to contributing to established open-source projects.**
+
+## Technical toolkit
+
+**C# · .NET · Godot 4 · C++20 · C · Python · Zephyr RTOS · ROS 2 · Nav2 · OpenCV · PyTorch · FastAPI · CMake · Docker · GitHub Actions · PLC / Modbus**
 
 ## Robotics background
 
-Robotics is what pulled me into engineering. I competed with **Kamaan Shahriar Iran** at the **FIRA RoboWorld Cup 2024** in São Luís, Brazil, where our team placed **4th in Cliff Hanger Lightweight (U14)**.
+I competed with **Kamaan Shahriar Iran** at the **FIRA RoboWorld Cup 2024** in São Luís, Brazil. Our team placed **4th in Cliff Hanger Lightweight (U14)**.
 
 ---
 
-[Resume](./RESUME.md) · [Engineering Evidence](./EVIDENCE.md) · [LinkedIn](https://www.linkedin.com/in/taha-zarif-bba94b397/) · [Repositories](https://github.com/tahazarif10?tab=repositories)
+[Technical Resume](./RESUME.md) · [Engineering Evidence](./EVIDENCE.md) · [LinkedIn](https://www.linkedin.com/in/taha-zarif-bba94b397/) · [Repositories](https://github.com/tahazarif10?tab=repositories)
