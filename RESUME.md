@@ -1,24 +1,22 @@
 # Taha Zarif
 
-## Game & Simulation Engineering · Robotics & Embedded Systems
+## Software Developer · Embedded Systems · Robotics · Applied AI
 
 **GitHub:** [github.com/tahazarif10](https://github.com/tahazarif10) · **LinkedIn:** [linkedin.com/in/taha-zarif-bba94b397](https://www.linkedin.com/in/taha-zarif-bba94b397/) · **Evidence:** [EVIDENCE.md](./EVIDENCE.md)
 
 ### Profile
 
-Student software developer and open-source contributor focused on **game and simulation engineering**, with additional work in **C/C++, robotics, embedded RTOS software, and applied AI**.
+Student software developer and open-source contributor working across **C/C++, Python, embedded RTOS software, robotics, and applied AI**.
 
-I build interactive and real-time systems with emphasis on coherent state, bounded resources, explicit failure handling, regression tests, and reproducible verification. Open to collaborative software and game-development teams.
+I build reliable software with emphasis on bounded resources, explicit failure handling, clear interfaces, regression tests, and reproducible verification. Interested in joining collaborative software engineering teams and contributing to production-quality open-source projects.
 
 **Open-source record:** 20 merged pull requests across 10 external repositories, verified 2026-12-06. Contribution provenance and validation limitations are documented in [Engineering Evidence](./EVIDENCE.md).
 
 ### Selected Engineering Projects
 
-- **[WorldForge Sim](https://github.com/tahazarif10/worldforge-sim)** — original Godot 4 / C# 3D living-world sandbox prototype with editable island terrain, citizen routines, resource gathering, village construction, persistence/recovery, and rendering experiments. The approved playable baseline is V2.9+ VisualLab; newer rendering/worker paths remain opt-in and Windows acceptance is pending.
+- **[Embedded RTOS Sensor Hub](https://github.com/tahazarif10/embedded-rtos-sensor-hub)** — C/Zephyr sensor hub with static threads, bounded `k_msgq` pipelines, synchronization, heartbeat supervision, bounded retries, sequence/timestamp integrity checks, and deterministic fault injection. Verified with hosted `native_sim` builds and **12/12 Twister cases passing**.
 
 - **[Robotics Control Core](https://github.com/tahazarif10/robotics-control-core)** — C++20 differential-drive planning/control library with occupancy-grid A*, obstacle inflation, collision-safe path shaping, PID, interpolated-lookahead pure pursuit, kinematics, and SE(2) odometry. Verified with GCC/Clang/MSVC CI, ASan/UBSan, CodeQL, deterministic benchmarks, installable CMake packaging, and an independent `find_package` consumer.
-
-- **[Embedded RTOS Sensor Hub](https://github.com/tahazarif10/embedded-rtos-sensor-hub)** — C/Zephyr sensor hub with static threads, bounded `k_msgq` pipelines, synchronization, heartbeat supervision, bounded retries, sequence/timestamp integrity checks, and deterministic fault injection. Verified with hosted `native_sim` builds and **12/12 Twister cases passing**.
 
 - **[ROS 2 Autonomous Mobile Robot](https://github.com/tahazarif10/ros2-autonomous-mobile-robot)** — ROS 2 Jazzy/Nav2 stack with lifecycle control, explicit TF/QoS contracts, deterministic rosbag2 replay, diagnostics, fault injection, and fail-closed zero-command behavior for stale/non-finite inputs and missing global TF.
 
@@ -43,13 +41,12 @@ Additional merged work spans Zephyr, Rux, Solidcraft, i-have-adhd, Robotics Tool
 
 ### Technical Skills
 
-**Languages:** C#, C++20, C, Python, JavaScript/TypeScript  
-**Game & Simulation:** Godot 4, .NET, world-state simulation, terrain systems, agent behavior, persistence/recovery, rendering and performance experiments  
+**Languages:** C, C++20, Python, C#/.NET, JavaScript/TypeScript  
+**Systems & Embedded:** Zephyr RTOS, threads, `k_msgq`, mutexes, semaphores, bounded retry/recovery, fault injection  
 **Robotics:** ROS 2 Jazzy, Nav2, TF2, lifecycle nodes, rosbag2, differential-drive navigation, diagnostics, fault handling  
-**Embedded / RTOS:** Zephyr RTOS, ztest/Twister, threads, `k_msgq`, mutexes, semaphores, bounded retry/recovery  
 **AI / LLM Engineering:** RAG, BM25, grounded generation, structured outputs, citation validation, abstention, FastAPI, Pydantic, HTTPX, reproducible evaluation  
-**AI / Computer Vision:** OpenCV, PyTorch, CNNs, ResNet-18, transfer learning, dataset manifests, classification/error analysis, NLL/Brier/ECE calibration  
-**Verification / Tooling:** Linux, Git, CMake, CTest, GitHub Actions, Docker, CodeQL, ASan/UBSan, deterministic replay, fault injection  
+**Computer Vision:** OpenCV, PyTorch, CNNs, ResNet-18, transfer learning, dataset manifests, classification/error analysis, NLL/Brier/ECE calibration  
+**Verification / Tooling:** Linux, Git, CMake, CTest, GitHub Actions, Docker, CodeQL, ASan/UBSan, deterministic replay, regression testing  
 **Industrial Automation:** Delta AS PLCs, Modbus TCP, pulse/direction servo motion, homing/jog/state logic, limits, alarms, interlocks, CNC automation
 
 ### Hands-On Automation
