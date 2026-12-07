@@ -8,6 +8,7 @@ This page maps public profile and resume claims to reproducible evidence. Perfor
 
 - Upstream contribution counts include only pull requests merged into repositories **outside** the `tahazarif10` account.
 - Self-repository pull requests are project-development evidence, not upstream contribution count.
+- The merged-PR count is a status count, not a claim that every contribution was human-only or independently tested; known AI/agent authorship and verification limitations are recorded per PR.
 - Simulation/hosted-CI results are not presented as physical-hardware performance.
 - Synthetic computer-vision smoke results are not presented as real-dataset accuracy.
 - Pending badges or credentials are not presented as earned until formally issued.
@@ -145,6 +146,30 @@ Evidence:
 
 These are deterministic software/system-integration results, not physical safety certification or real-robot performance claims.
 
+## Game & Simulation — WorldForge Sim — Godot 4 / C# / .NET
+
+Repository: [worldforge-sim](https://github.com/tahazarif10/worldforge-sim)
+
+The repository is an original stylized 3D living-world sandbox prototype. Its project configuration identifies Godot 4.7 with C# support; the game logic is organized in a .NET/C# project.
+
+Implemented project areas documented in the repository:
+
+- editable island terrain and sculpting tools, with an orthographic/isometric camera
+- living-world simulation with citizens, needs, resource gathering, and village construction
+- resource inventories, work routines, and persistent world state
+- save/continue and recovery behavior designed around verified world files and bounded metadata
+- staged terrain/rendering work, viewport residency, mesh-worker experiments, and performance/acceptance tooling
+- focused smoke/regression projects for terrain, rendering, camera, gameplay, villages, and viewport behavior
+
+Evidence:
+
+- [project README](https://github.com/tahazarif10/worldforge-sim/blob/main/README.md)
+- [Godot project configuration](https://github.com/tahazarif10/worldforge-sim/blob/main/project.godot)
+- [factual project state](https://github.com/tahazarif10/worldforge-sim/blob/main/docs/PROJECT_STATE.md)
+- [release and visual acceptance checklist](https://github.com/tahazarif10/worldforge-sim/blob/main/docs/ACCEPTANCE_CHECKLIST.md)
+
+Evidence boundary: the approved playable baseline is the V2.9+ 3D VisualLab. Later rendering/worker paths remain opt-in; full Windows visual and performance acceptance is pending. Hosted tests and source-level checks are not presented as proof of physical GPU performance or release readiness.
+
 ## Embedded RTOS Sensor Hub — C / Zephyr
 
 Repository: [embedded-rtos-sensor-hub](https://github.com/tahazarif10/embedded-rtos-sensor-hub)
@@ -195,50 +220,80 @@ The checked synthetic smoke result is intentionally **not** represented as real 
 
 ## Upstream Open-Source Contributions
 
-**12 merged upstream pull requests across 7 external repositories, verified as of 2026-11-27.**
+**20 merged upstream pull requests across 10 external repositories, verified as of 2026-12-06.** Only merged PRs in repositories outside the `tahazarif10` account are counted here. The count does not imply identical test depth or human-only authorship; limitations are stated below.
 
-### Zephyr RTOS — 3 merged PRs
+### Zephyr RTOS — 4 merged PRs
 
-1. **[PR #119955](https://github.com/zephyrproject-rtos/zephyr/pull/119955) — Bluetooth: Host: reject invalid identity in OOB lookup**  
+1. **[PR #127359](https://github.com/zephyrproject-rtos/zephyr/pull/127359) — net: coap: reject overflowing extended options**  
+   Prevented the two-byte CoAP extension bias from wrapping in `uint16_t` and silently changing an option delta or length. Added UDP parser regressions for overflowing delta 65547, overflowing length 65537, and valid maximum delta 65535. Host GCC 14.2.0 / `native_sim`: baseline 55 passed and 1 failed; final default suite 56 passed; configuration with `CONFIG_COAP_WELL_KNOWN_BLOCK_WISE=y` passed 60 tests. No physical hardware or 32-bit target was tested.
+
+2. **[PR #119955](https://github.com/zephyrproject-rtos/zephyr/pull/119955) — Bluetooth: Host: reject invalid identity in OOB lookup**  
    Rejected identity handles outside the current identity set or pointing to an empty deleted slot before producing local LE OOB data; added native_sim coverage for an unused handle and a deleted non-tail identity.
 
-2. **[PR #118971](https://github.com/zephyrproject-rtos/zephyr/pull/118971) — Bluetooth: Host: add native_sim identity API tests**  
-   Added `native_sim` coverage for public Bluetooth identity-management APIs using `bt_enable()` and `bt_id_create()`, `bt_id_reset()`, `bt_id_delete()`, and `bt_id_get()` through the real Bluetooth host with a fake HCI driver rather than host-internal mocks.
+3. **[PR #118971](https://github.com/zephyrproject-rtos/zephyr/pull/118971) — Bluetooth: Host: add native_sim identity API tests**  
+   Added native_sim coverage for public Bluetooth identity-management APIs using `bt_enable()` and `bt_id_create()`, `bt_id_reset()`, `bt_id_delete()`, and `bt_id_get()` through the real Bluetooth host with a fake HCI driver rather than host-internal mocks.
 
-3. **[PR #118636](https://github.com/zephyrproject-rtos/zephyr/pull/118636) — Bluetooth: HCI: clarify pairing error scope**  
+4. **[PR #118636](https://github.com/zephyrproject-rtos/zephyr/pull/118636) — Bluetooth: HCI: clarify pairing error scope**  
    Clarified that HCI status `0x29` (`Pairing with Unit Key Not Supported`) is valid for BR/EDR connections only and aligned public disconnect/test-helper documentation with that scope.
 
 **Recognition status:** an application for the **Zephyr Technical Contributor** badge has been submitted. Review is pending; the badge is not claimed as earned until formally issued.
 
+### Rux — 4 merged PRs
+
+5. **[PR #221](https://github.com/rux-lang/Rux/pull/221) — preserve runtime division-by-zero traps in LIR constant propagation**  
+   Removed an unsound optimization that rewrote `0 / divisor` to zero when the runtime divisor was unknown, thereby removing a required runtime trap. The baseline optimization suite reproduced the issue (127 passed, 1 failed); the corrected branch passed its fast-scope GitHub Actions checks. Full PR CI, clang-tidy, and direct runtime execution of the failing input were not independently verified.
+
+6. **[PR #220](https://github.com/rux-lang/Rux/pull/220) — preserve volatile local loads during LIR dead-code elimination**  
+   Preserved explicitly marked volatile local reads as observable effects while retaining elimination of ordinary unused loads. Regression tests were added. The PR notes that current source lowering did not appear to generate volatile loads; the practical source-level impact was therefore uncertain. A full compiler build/test result was not confirmed in the authoring environment.
+
+7. **[PR #219](https://github.com/rux-lang/Rux/pull/219) — validate compiler-supplied field types**  
+   Added a shared canonical type contract for compiler-supplied fields and rejected replacement-package declarations that disagree with the type emitted during lowering. Regression coverage was added for primitive, enum, and struct mismatches. Local Rux suites were not run in the authoring environment; upstream CI remained the full validation source.
+
+8. **[PR #218](https://github.com/rux-lang/Rux/pull/218) — report `when` attributes in compiler feature detection**  
+   Aligned conditional feature detection with the compiler's ordinary compile-time lowering behavior for `when-attribute`. A regression test was added; local tests were not run, and GitHub Actions was awaiting maintainer approval when the PR description was written.
+
+### Solidcraft — 2 merged PRs
+
+9. **[PR #4972](https://github.com/tangency-labs/solidcraft/pull/4972) — bound MCP stdio request lines**  
+   Replaced unbounded whole-line buffering with bounded chunk reads, enforced the request-size limit before trimming whitespace, discarded oversized lines, and preserved invalid-UTF-8 and EOF framing behavior. Regression tests were added for whitespace bypass, oversized-line recovery, invalid UTF-8, and EOF without a trailing newline. The PR description states that Rust tests, formatting, and `cargo xtask ci` were not run in the authoring environment; GitHub Actions was awaiting action approval.
+
+10. **[PR #5578](https://github.com/tangency-labs/solidcraft/pull/5578) — bound recovery metadata reads**  
+    Added a 1 MiB limit for recovery metadata, required regular files, bounded reads, and filename/metadata-ID consistency checks. Tests were added for exact-limit and oversized entries, mismatched IDs, and a non-regular symlink target. The PR description did not provide a completed test-run result, so no passing test count is claimed here.
+
+### i-have-adhd — 1 merged PR
+
+11. **[PR #185](https://github.com/ayghri/i-have-adhd/pull/185) — reject unenforceable unmetered budgets**  
+    Rejected explicit dollar budgets for known-unmetered runners, preserved the metered-runner default budget, and reported unmetered cost as unavailable rather than zero. Regression tests and documentation were added. **Authorship disclosure:** the PR identifies this as autonomous-agent-authored work; the submitting human authorized it. The full test suite was not executed in the connected environment, and the human did not independently run the tests.
+
 ### Robotics Toolbox for Python — 2 merged PRs
 
-4. **[PR #667](https://github.com/petercorke/robotics-toolbox-python/pull/667)** — fixed numerical IK convergence ordering so an already-converged initial configuration is accepted before a potentially singular solver update; updated solver residual handling and added regression coverage.
+12. **[PR #667](https://github.com/petercorke/robotics-toolbox-python/pull/667)** — fixed numerical IK convergence ordering so an already-converged initial configuration is accepted before a potentially singular solver update; updated solver residual handling and added regression coverage.
 
-5. **[PR #644](https://github.com/petercorke/robotics-toolbox-python/pull/644)** — restored the missing `[-1, 1]` distance-transform neighbor and added a regression for the unique shortest diagonal step.
+13. **[PR #644](https://github.com/petercorke/robotics-toolbox-python/pull/644)** — restored the missing `[-1, 1]` distance-transform neighbor and added a regression for the unique shortest diagonal step.
 
 ### Motrix — 2 merged PRs
 
-6. **[PR #2138](https://github.com/agalwood/Motrix/pull/2138)** — restored the macOS Menu Bar Only Dock-state invariant after main-window dismissal and added focused regression coverage. Fork CI covered macOS, Windows, and Linux.
+14. **[PR #2138](https://github.com/agalwood/Motrix/pull/2138)** — restored the macOS Menu Bar Only Dock-state invariant after main-window dismissal and added focused regression coverage. Fork CI covered macOS, Windows, and Linux.
 
-7. **[PR #1885](https://github.com/agalwood/Motrix/pull/1885)** — restored Windows tray left-click main-window toggling while preserving right-click and non-Windows menu behavior; regression coverage was strengthened in response to maintainer review.
+15. **[PR #1885](https://github.com/agalwood/Motrix/pull/1885)** — restored Windows tray left-click main-window toggling while preserving right-click and non-Windows menu behavior; regression coverage was strengthened in response to maintainer review.
 
 ### DQ QuestionBank Core — 2 merged PRs
 
-8. **[PR #127](https://github.com/wzsisshadiao-crypto/dq-questionbank-core/pull/127)** — added collection-scoped editor draft autosave/crash recovery, dirty-state unload protection, restore/discard flow, and focused regression coverage.
+16. **[PR #127](https://github.com/wzsisshadiao-crypto/dq-questionbank-core/pull/127)** — added collection-scoped editor draft autosave/crash recovery, dirty-state unload protection, restore/discard flow, and focused regression coverage.
 
-9. **[PR #128](https://github.com/wzsisshadiao-crypto/dq-questionbank-core/pull/128)** — fixed a round-trip data-preservation bug so ragged rows and trailing empty rows retain their canonical table shape; added DOM-level regression coverage.
+17. **[PR #128](https://github.com/wzsisshadiao-crypto/dq-questionbank-core/pull/128)** — fixed a round-trip data-preservation bug so ragged rows and trailing empty rows retain their canonical table shape; added DOM-level regression coverage.
 
 ### Apache NuttX — 1 merged PR
 
-10. **[PR #20147](https://github.com/apache/nuttx/pull/20147)** — documented Python linting/formatting requirements (`black`, `isort`, `flake8`), `checkpatch.sh` verification/auto-format paths, and the existing pre-commit workflow; merged after maintainer approvals.
+18. **[PR #20147](https://github.com/apache/nuttx/pull/20147)** — documented Python linting/formatting requirements (`black`, `isort`, `flake8`), `checkpatch.sh` verification/auto-format paths, and the existing pre-commit workflow; merged after maintainer approvals.
 
 ### Orchestrator MCP — 1 merged PR
 
-11. **[PR #11](https://github.com/crAK1644/orchestrator-mcp/pull/11)** — fixed delegated synthesis so machine-readable review outcomes are provided from review storage while reviewer prose/usage is omitted; added end-to-end regression coverage.
+19. **[PR #11](https://github.com/crAK1644/orchestrator-mcp/pull/11)** — fixed delegated synthesis so machine-readable review outcomes are provided from review storage while reviewer prose/usage is omitted; added end-to-end regression coverage.
 
 ### GPS-Denied UAV Navigation — 1 merged PR
 
-12. **[PR #28](https://github.com/smshagor-dev/UVA-GPS-Denied-Navigation-in-Dynamic-Environments/pull/28)** — carried TDOA validity through confidence-floor and recovery/fusion paths so non-finite position/confidence data remains fail-closed; added focused regressions.
+20. **[PR #28](https://github.com/smshagor-dev/UVA-GPS-Denied-Navigation-in-Dynamic-Environments/pull/28)** — carried TDOA validity through confidence-floor and recovery/fusion paths so non-finite position/confidence data remains fail-closed; added focused regressions.
 
 ## Industrial Automation Experience
 
