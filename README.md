@@ -1,38 +1,29 @@
-<p align="center">
-  <img src="./banner.png" alt="Taha Zarif — Game and Simulation Engineering, Robotics and Embedded Software" width="100%">
-</p>
-
 # Taha Zarif
 
-**Software Developer | Game & Simulation Systems · C# / C++ · Robotics & Embedded**
+**Software Developer | C/C++ · Python · Embedded Systems · Robotics · Open Source**
 
-I'm a student software developer and open-source contributor focused on **game and simulation engineering**, with parallel work in robotics and embedded systems.
+I'm a student software developer and open-source contributor interested in building reliable software across systems programming, embedded platforms, robotics, and applied AI.
 
-I build software that remains predictable beyond the happy path: consistent world state, bounded resource use, safe failure handling, regression tests, and measurable runtime behavior.
+I focus on understanding the failure modes of a system, making changes that are easy to review, and backing behavior with regression tests and reproducible verification.
 
 ## Engineering focus
 
-- **Game & simulation:** Godot 4, C#, .NET; editable terrain, world simulation, agent routines, persistence and recovery, rendering and performance experiments.
-- **Robotics & control:** C++20, ROS 2, Nav2, A* planning, PID, pure pursuit, kinematics, odometry, lifecycle integration.
-- **Embedded & RTOS:** C, Zephyr RTOS, bounded queues, synchronization, supervision, fault injection, and recovery.
-- **Applied AI:** Python, OpenCV, PyTorch, RAG, structured outputs, citation validation, and reproducible retrieval evaluation.
+- **Systems & embedded software:** C, C++20, Zephyr RTOS, bounded data paths, concurrency, fault handling, and recovery.
+- **Robotics & control:** ROS 2, Nav2, A* planning, PID, pure pursuit, differential-drive kinematics, odometry, and lifecycle integration.
+- **Applied AI & computer vision:** Python, OpenCV, PyTorch, RAG, structured outputs, citation validation, and reproducible evaluation.
+- **Software engineering:** CMake, Git, GitHub Actions, Docker, CodeQL, sanitizers, regression testing, and CI.
 
 ## Featured projects
-
-### [WorldForge Sim](https://github.com/tahazarif10/worldforge-sim)
-**Godot 4 · C# · 3D simulation**
-
-An original living-world sandbox prototype with editable island terrain, citizen routines, resource gathering, village construction, world persistence, and rendering experiments. The approved playable baseline is V2.9+ VisualLab; newer rendering/worker paths remain opt-in and Windows acceptance is still in progress.
-
-### [Robotics Control Core](https://github.com/tahazarif10/robotics-control-core)
-**C++20 · CMake · Robotics**
-
-A middleware-independent differential-drive library with occupancy-grid A*, collision-aware path shaping, PID, pure pursuit, kinematics, and SE(2) odometry. Verified with multi-compiler CI, sanitizers, and CodeQL.
 
 ### [Embedded RTOS Sensor Hub](https://github.com/tahazarif10/embedded-rtos-sensor-hub)
 **C · Zephyr RTOS**
 
 A bounded sensor pipeline with static threads, message queues, heartbeat supervision, bus-fault injection, sequence/timestamp checks, and 12/12 hosted Twister tests.
+
+### [Robotics Control Core](https://github.com/tahazarif10/robotics-control-core)
+**C++20 · CMake · Robotics**
+
+A middleware-independent differential-drive library with occupancy-grid A*, collision-aware path shaping, PID, pure pursuit, kinematics, and SE(2) odometry. Verified with multi-compiler CI, sanitizers, and CodeQL.
 
 ### [ROS 2 Autonomous Mobile Robot](https://github.com/tahazarif10/ros2-autonomous-mobile-robot)
 **C++ · ROS 2 Jazzy · Nav2**
@@ -49,9 +40,9 @@ A privacy-first systems foundation with bounded sensing, capability-gated UI Aut
 - [Grounded LLM Platform](https://github.com/tahazarif10/grounded-llm-platform) — provenance-aware RAG, strict structured outputs, citation validation, abstention, and retrieval evaluation.
 - [Industrial Vision Inspector](https://github.com/tahazarif10/industrial-vision-inspector) — OpenCV/PyTorch defect-classification pipeline with reproducible data preparation and calibration-aware evaluation.
 
-## Open-source engineering
+## Open-source contributions
 
-**20 merged upstream pull requests across 10 external repositories** (verified 2026-12-06).
+**20 merged pull requests across 10 external repositories** (verified 2026-12-06).
 
 Selected work:
 
@@ -70,11 +61,11 @@ I prefer to reproduce a failure, isolate its cause, make a focused change, and a
 
 I also have hands-on experience with **industrial automation**: Delta AS PLCs, Modbus TCP, servo positioning, homing, interlocks, and CNC machine-control workflows.
 
-**Open to collaborating with software and game-development teams, and to contributing to established open-source projects.**
+**Open to collaborating with software engineering teams and contributing to established open-source projects.**
 
 ## Technical toolkit
 
-**C# · .NET · Godot 4 · C++20 · C · Python · Zephyr RTOS · ROS 2 · Nav2 · OpenCV · PyTorch · FastAPI · CMake · Docker · GitHub Actions · PLC / Modbus**
+**C · C++20 · Python · C# / .NET · Zephyr RTOS · ROS 2 · Nav2 · OpenCV · PyTorch · FastAPI · CMake · Docker · GitHub Actions · PLC / Modbus**
 
 ## Robotics background
 
